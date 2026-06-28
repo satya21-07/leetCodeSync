@@ -1,0 +1,40 @@
+<div class="popup-container p-4 flex flex-col h-full relative">
+      <!-- Header -->
+      <div class="flex items-center gap-3 mb-6">
+        <button class="btn-ghost p-1 rounded-full text-surface-500 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors" [routerLink]="['/']">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </button>
+        <h1 class="text-lg font-bold" style="color: var(--text-primary)">Statistics</h1>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto pr-1 custom-scrollbar pb-4 space-y-4" *ngIf="stats">
+        
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-2 gap-3 animate-slide-up">
+          <div class="card p-4 text-center">
+            <p class="text-xs font-semibold mb-1" style="color: var(--text-muted)">Total Synced</p>
+            <p class="text-3xl font-bold bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent">{{ stats.totalSynced }}</p>
+          </div>
+          <div class="card p-4 text-center">
+            <p class="text-xs font-semibold mb-1" style="color: var(--text-muted)">Current Streak</p>
+            <p class="text-3xl font-bold bg-gradient-to-r from-accent-500 to-accent-400 bg-clip-text text-transparent">{{ stats.streak }} 🔥</p>
+          </div>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="animate-slide-up" style="animation-delay: 100ms">
+          <app-heatmap [data]="stats.dailyActivity"></app-heatmap>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-2 gap-3 animate-slide-up" style="animation-delay: 200ms">
+          <app-difficulty-chart 
+            [easy]="stats.difficultyBreakdown.Easy"
+            [medium]="stats.difficultyBreakdown.Medium"
+            [hard]="stats.difficultyBreakdown.Hard">
+          </app-difficulty-chart>
+          
+          <app-language-chart [data]="stats.languageBreakdown"></app-language-chart>
+        </div>
+      </div>
+    </div>

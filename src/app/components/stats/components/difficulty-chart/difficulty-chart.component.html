@@ -1,0 +1,62 @@
+<div class="card flex flex-col items-center justify-center h-full">
+      <p class="text-sm font-semibold mb-4 w-full" style="color: var(--text-primary)">Difficulty Breakdown</p>
+      
+      <div class="relative w-32 h-32 mb-4">
+        <svg viewBox="0 0 36 36" class="w-full h-full transform -rotate-90">
+          <!-- Background circle -->
+          <circle cx="18" cy="18" r="15.915" fill="none" class="stroke-surface-200 dark:stroke-surface-700" stroke-width="3"></circle>
+          
+          <!-- Easy -->
+          <circle 
+            cx="18" cy="18" r="15.915" fill="none" class="stroke-difficulty-easy" stroke-width="3"
+            [attr.stroke-dasharray]="getDashArray(easyPct)"
+            [attr.stroke-dashoffset]="0">
+          </circle>
+          
+          <!-- Medium -->
+          <circle 
+            cx="18" cy="18" r="15.915" fill="none" class="stroke-difficulty-medium" stroke-width="3"
+            [attr.stroke-dasharray]="getDashArray(mediumPct)"
+            [attr.stroke-dashoffset]="getOffset(easyPct)">
+          </circle>
+          
+          <!-- Hard -->
+          <circle 
+            cx="18" cy="18" r="15.915" fill="none" class="stroke-difficulty-hard" stroke-width="3"
+            [attr.stroke-dasharray]="getDashArray(hardPct)"
+            [attr.stroke-dashoffset]="getOffset(easyPct + mediumPct)">
+          </circle>
+        </svg>
+        
+        <!-- Center Text -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span class="text-2xl font-bold" style="color: var(--text-primary)">{{ total }}</span>
+          <span class="text-[10px]" style="color: var(--text-muted)">Total</span>
+        </div>
+      </div>
+      
+      <!-- Legend -->
+      <div class="w-full grid grid-cols-3 gap-2 text-center mt-2">
+        <div>
+          <div class="flex items-center justify-center gap-1 mb-1">
+            <div class="w-2 h-2 rounded-full bg-difficulty-easy"></div>
+            <span class="text-[10px]" style="color: var(--text-muted)">Easy</span>
+          </div>
+          <span class="text-xs font-bold" style="color: var(--text-primary)">{{ easy }}</span>
+        </div>
+        <div>
+          <div class="flex items-center justify-center gap-1 mb-1">
+            <div class="w-2 h-2 rounded-full bg-difficulty-medium"></div>
+            <span class="text-[10px]" style="color: var(--text-muted)">Medium</span>
+          </div>
+          <span class="text-xs font-bold" style="color: var(--text-primary)">{{ medium }}</span>
+        </div>
+        <div>
+          <div class="flex items-center justify-center gap-1 mb-1">
+            <div class="w-2 h-2 rounded-full bg-difficulty-hard"></div>
+            <span class="text-[10px]" style="color: var(--text-muted)">Hard</span>
+          </div>
+          <span class="text-xs font-bold" style="color: var(--text-primary)">{{ hard }}</span>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,73 @@
+<div class="popup-container p-4">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-4">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-glow-primary">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <h1 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
+        {{ title }}
+      </h1>
+    </div>
+    <div class="flex items-center gap-1">
+      <app-status-badge [status]="syncStatus"></app-status-badge>
+      
+      <div class="w-px h-4 bg-border-color mx-1"></div>
+      
+      <button class="btn-ghost btn-sm rounded-lg" [routerLink]="['/dashboard']" title="Dashboard">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+      </button>
+      <button class="btn-ghost btn-sm rounded-lg" [routerLink]="['/stats']" title="Statistics">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </button>
+      <button class="btn-ghost btn-sm rounded-lg" [routerLink]="['/settings']" title="Settings">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Connection Card -->
+  <app-github-auth></app-github-auth>
+
+  <!-- Auto Sync Toggle -->
+  <div *ngIf="user" class="card mb-3 animate-slide-up flex items-center justify-between py-3">
+    <div>
+      <p class="text-sm font-semibold" style="color: var(--text-primary)">Auto Sync</p>
+      <p class="text-xs" style="color: var(--text-muted)">Automatically push accepted solutions</p>
+    </div>
+    <div class="toggle-switch" [class.active]="autoSyncEnabled" (click)="toggleAutoSync()">
+      <span class="toggle-dot"></span>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div *ngIf="stats" class="grid grid-cols-3 gap-2 mb-3 animate-slide-up">
+    <div class="card text-center p-3 border-b-2 border-b-difficulty-easy">
+      <p class="text-2xl font-bold text-difficulty-easy">{{ stats.difficultyBreakdown.Easy }}</p>
+      <p class="text-xs mt-1" style="color: var(--text-muted)">Easy</p>
+    </div>
+    <div class="card text-center p-3 border-b-2 border-b-difficulty-medium">
+      <p class="text-2xl font-bold text-difficulty-medium">{{ stats.difficultyBreakdown.Medium }}</p>
+      <p class="text-xs mt-1" style="color: var(--text-muted)">Medium</p>
+    </div>
+    <div class="card text-center p-3 border-b-2 border-b-difficulty-hard">
+      <p class="text-2xl font-bold text-difficulty-hard">{{ stats.difficultyBreakdown.Hard }}</p>
+      <p class="text-xs mt-1" style="color: var(--text-muted)">Hard</p>
+    </div>
+  </div>
+
+  <!-- Streak -->
+  <app-streak-card *ngIf="stats" [streak]="stats.streak" [totalSynced]="stats.totalSynced"></app-streak-card>
+
+  <!-- Recent Submissions -->
+  <app-recent-submissions [submissions]="recentSubmissions"></app-recent-submissions>
+</div>

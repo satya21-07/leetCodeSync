@@ -1,0 +1,20 @@
+<div class="card mb-3 animate-slide-up" style="animation-delay: 100ms">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-accent-100 dark:bg-accent-900/20 flex items-center justify-center">
+            <span class="text-2xl filter drop-shadow-sm" [class.animate-pulse-soft]="streak > 0" [style.filter]="streak > 0 ? 'hue-rotate(-10deg) saturate(1.5)' : 'grayscale(1)'">🔥</span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold" style="color: var(--text-primary)">Current Streak</p>
+            <p class="text-xs" style="color: var(--text-muted)">
+              <span [class.text-accent-500]="streak > 0" [class.font-bold]="streak > 0">{{ streak }}</span> days
+            </p>
+          </div>
+        </div>
+        
+        <div class="flex flex-col items-end">
+          <p class="text-xs font-semibold" style="color: var(--text-muted)">Total Synced</p>
+          <p class="text-lg font-bold bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent">{{ totalSynced }}</p>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,36 @@
+<div class="animate-slide-up" style="animation-delay: 200ms">
+      <div class="flex items-center justify-between mb-2">
+        <p class="section-title">Recent Submissions</p>
+        <a *ngIf="submissions.length > 0" href="#/dashboard" class="text-xs text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">View All</a>
+      </div>
+      
+      <div class="card p-0 overflow-hidden">
+        <!-- Empty State -->
+        <div *ngIf="submissions.length === 0" class="flex flex-col items-center justify-center py-6 text-center">
+          <svg class="w-10 h-10 mb-2" style="color: var(--text-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <p class="text-sm font-medium" style="color: var(--text-secondary)">No submissions yet</p>
+          <p class="text-xs mt-1" style="color: var(--text-muted)">Solve a problem to start syncing</p>
+        </div>
+
+        <!-- List -->
+        <div *ngIf="submissions.length > 0" class="divide-y divide-border-color dark:divide-border-color">
+          <a *ngFor="let sub of submissions.slice(0, 5)" [href]="sub.url" target="_blank" class="flex flex-col p-3 hover:bg-surface-50 dark:hover:bg-surface-800/50 transition-colors">
+            <div class="flex items-center justify-between mb-1">
+              <p class="text-sm font-medium truncate flex-1 pr-2" style="color: var(--text-primary)">{{ sub.problemTitle }}</p>
+              <app-difficulty-badge [difficulty]="sub.difficulty"></app-difficulty-badge>
+            </div>
+            <div class="flex items-center justify-between text-xs" style="color: var(--text-muted)">
+              <div class="flex items-center gap-2">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                  {{ sub.language }}
+                </span>
+              </div>
+              <span>{{ formatDate(sub.timestamp) }}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>

@@ -1,27 +1,70 @@
-# LeetcodeSyncExtension
+# LeetCode Sync Extension
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+![LeetCode Sync Extension](https://raw.githubusercontent.com/user/leetcode-sync-extension/main/src/assets/icons/icon-128.png)
 
-## Development server
+Automatically sync your accepted LeetCode solutions to GitHub. Track your progress with stats, streaks, and heatmaps right from your browser. 
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## 🚀 Features
 
-## Code scaffolding
+- **Automatic Sync**: Submits your accepted LeetCode solutions directly to your linked GitHub repository.
+- **Progress Tracking**: View your stats, streaks, and problem-solving heatmaps directly from the extension popup.
+- **Seamless Integration**: Runs automatically in the background using Manifest V3 and Chrome Extensions API.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🛠️ Technologies Used
 
-## Build
+- **Angular 17**: For building a responsive and modular user interface in the extension popup.
+- **TailwindCSS**: For rapid, clean, and modern styling of the application.
+- **Chrome Extensions API (Manifest V3)**: For deep integration with the browser, managing background service workers, storage, and cross-origin requests.
+- **TypeScript**: Ensures type safety and cleaner code architecture.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 📥 Installation (For Users)
 
-## Running unit tests
+Since this extension might not be published on the Chrome Web Store yet, you can install it manually by following these steps:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+1. **Download the Extension**: Download the latest release or clone this repository to your local machine.
+2. **Build the Project** (If cloned from source):
+   ```bash
+   npm install
+   npm run build
+   ```
+3. **Load Unpacked Extension**:
+   - Open Google Chrome and go to `chrome://extensions/`
+   - Enable **Developer mode** (toggle in the top right corner).
+   - Click on **Load unpacked**.
+   - Select the `dist/` folder that was generated after the build.
+4. **Setup**:
+   - Click on the extension icon in your toolbar.
+   - Follow the prompts to authenticate with GitHub and select a repository where your solutions will be synced.
 
-## Running end-to-end tests
+## 🧑‍💻 Development
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+If you wish to contribute or modify this extension, you can easily set up the development environment.
 
-## Further help
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/your-username/leetcode-sync-extension.git
+   cd leetcode-sync-extension
+   ```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**:
+   ```bash
+   npm run watch
+   ```
+   *This command will build the extension and watch for file changes, continuously outputting to the `dist/` directory.*
+
+4. **Load into Chrome**: Follow the *Load Unpacked Extension* steps above, selecting the `dist/` folder. Chrome will automatically update the extension whenever you make code changes and save (you might need to close and reopen the popup or reload the extension from `chrome://extensions/` for background script changes).
+
+## 🧠 How It Works
+
+1. **Content Script (`content.js`)**: Runs on `leetcode.com`. It listens for successful code submissions.
+2. **Background Service Worker (`background.js`)**: Once a solution is accepted, the content script messages the background worker. The background worker uses the GitHub API to push the solution file to the user's selected repository.
+3. **Popup Interface**: Built with Angular, it provides users a way to authenticate, view their current stats, and manage settings.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.

@@ -1,0 +1,66 @@
+<div class="popup-container p-4 flex flex-col h-full">
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <button class="btn-ghost p-1 rounded-full text-surface-500 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors" [routerLink]="['/']">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+          </button>
+          <h1 class="text-lg font-bold" style="color: var(--text-primary)">All Submissions</h1>
+        </div>
+        <div class="text-xs font-semibold px-2 py-1 bg-surface-200 dark:bg-surface-800 rounded-lg text-surface-600 dark:text-surface-400">
+          {{ submissions.length }} Total
+        </div>
+      </div>
+
+      <!-- Filters (Mockup) -->
+      <div class="flex items-center gap-2 mb-4 overflow-x-auto custom-scrollbar pb-1">
+        <button class="btn-secondary btn-sm bg-surface-200 dark:bg-surface-700 whitespace-nowrap">All</button>
+        <button class="btn-secondary btn-sm whitespace-nowrap">Easy</button>
+        <button class="btn-secondary btn-sm whitespace-nowrap">Medium</button>
+        <button class="btn-secondary btn-sm whitespace-nowrap">Hard</button>
+      </div>
+
+      <!-- List -->
+      <div class="flex-1 overflow-y-auto pr-1 custom-scrollbar -mr-1">
+        <div *ngIf="submissions.length === 0" class="flex flex-col items-center justify-center h-full text-center p-6">
+          <div class="w-16 h-16 bg-surface-200 dark:bg-surface-800 rounded-full flex items-center justify-center mb-3">
+            <svg class="w-8 h-8 text-surface-400 dark:text-surface-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold mb-1" style="color: var(--text-primary)">No Submissions</h3>
+          <p class="text-xs" style="color: var(--text-muted)">Your synced submissions will appear here.</p>
+        </div>
+
+        <div *ngIf="submissions.length > 0" class="space-y-2 pb-4">
+          <div *ngFor="let sub of submissions; let i = index" 
+               class="card p-3 hover:border-primary-300 dark:hover:border-primary-700 transition-colors animate-slide-up"
+               [style.animation-delay]="(i * 50) + 'ms'">
+            <div class="flex items-start justify-between mb-2">
+              <a [href]="sub.url" target="_blank" class="text-sm font-semibold hover:text-primary-500 transition-colors pr-2 break-words" style="color: var(--text-primary)">
+                {{ sub.problemTitle }}
+              </a>
+              <app-difficulty-badge [difficulty]="sub.difficulty"></app-difficulty-badge>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 pt-3 border-t border-border-color">
+              <div class="flex items-center gap-1.5 text-xs font-medium" style="color: var(--text-secondary)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                {{ sub.language }}
+              </div>
+              <div class="flex items-center gap-1.5 text-xs" style="color: var(--text-muted)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                {{ sub.runtime }}
+              </div>
+              <div class="flex items-center gap-1.5 text-xs" style="color: var(--text-muted)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                {{ sub.memory }}
+              </div>
+              <div class="ml-auto text-[10px] uppercase font-bold tracking-wider" style="color: var(--text-muted)">
+                {{ formatDate(sub.timestamp) }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

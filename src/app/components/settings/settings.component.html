@@ -1,0 +1,78 @@
+<div class="popup-container p-4 flex flex-col h-full">
+      <!-- Header -->
+      <div class="flex items-center gap-3 mb-6">
+        <button class="btn-ghost p-1 rounded-full text-surface-500 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors" [routerLink]="['/']">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </button>
+        <h1 class="text-lg font-bold" style="color: var(--text-primary)">Settings</h1>
+      </div>
+
+      <div class="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-4">
+        
+        <!-- Repo Settings -->
+        <div class="card animate-slide-up">
+          <h2 class="text-sm font-semibold mb-3" style="color: var(--text-primary)">Repository Settings</h2>
+          
+          <div class="mb-3">
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-muted)">GitHub Repository Name</label>
+            <input 
+              type="text" 
+              class="input text-sm" 
+              [(ngModel)]="settings.repoName" 
+              (change)="saveSettings()"
+              placeholder="leetcode-solutions">
+            <p class="text-[10px] mt-1" style="color: var(--text-muted)">If the repo doesn't exist, we will create it for you (as private).</p>
+          </div>
+        </div>
+
+        <!-- Sync Preferences -->
+        <div class="card animate-slide-up" style="animation-delay: 100ms">
+          <h2 class="text-sm font-semibold mb-3" style="color: var(--text-primary)">Sync Preferences</h2>
+          
+          <div class="flex items-center justify-between py-2 border-b border-border-color last:border-0">
+            <div>
+              <p class="text-sm font-medium" style="color: var(--text-primary)">Auto Sync</p>
+              <p class="text-xs" style="color: var(--text-muted)">Push to GitHub automatically</p>
+            </div>
+            <div class="toggle-switch" [class.active]="settings.autoSync" (click)="toggle('autoSync')">
+              <span class="toggle-dot"></span>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-between py-2 border-b border-border-color last:border-0">
+            <div>
+              <p class="text-sm font-medium" style="color: var(--text-primary)">Notifications</p>
+              <p class="text-xs" style="color: var(--text-muted)">Show successful sync alerts</p>
+            </div>
+            <div class="toggle-switch" [class.active]="settings.notifications" (click)="toggle('notifications')">
+              <span class="toggle-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="card animate-slide-up" style="animation-delay: 200ms">
+          <h2 class="text-sm font-semibold mb-3" style="color: var(--text-primary)">Appearance</h2>
+          
+          <div class="flex items-center justify-between py-2">
+            <div>
+              <p class="text-sm font-medium" style="color: var(--text-primary)">Dark Mode</p>
+              <p class="text-xs" style="color: var(--text-muted)">Switch between light and dark themes</p>
+            </div>
+            <div class="toggle-switch" [class.active]="settings.darkMode" (click)="toggle('darkMode')">
+              <span class="toggle-dot"></span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Danger Zone -->
+        <div class="card border border-red-200 dark:border-red-900/50 bg-red-50/50 dark:bg-red-900/10 animate-slide-up" style="animation-delay: 300ms">
+          <h2 class="text-sm font-semibold mb-3 text-red-600 dark:text-red-400">Danger Zone</h2>
+          
+          <button class="btn-secondary w-full text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/30" (click)="clearData()">
+            Clear All Data & Stats
+          </button>
+        </div>
+
+      </div>
+    </div>

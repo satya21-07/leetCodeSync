@@ -1,0 +1,21 @@
+<div class="flex items-center gap-2">
+      <span class="text-xs font-medium" style="color: var(--text-muted)">Status</span>
+      
+      <!-- Idle State -->
+      <div *ngIf="status === 'idle'" class="badge bg-surface-200 dark:bg-surface-700 text-surface-700 dark:text-surface-300">
+        <div class="w-1.5 h-1.5 rounded-full bg-surface-500 mr-1"></div>
+        Idle
+      </div>
+      
+      <!-- Syncing State -->
+      <div *ngIf="status === 'syncing'" class="badge bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 border border-primary-200 dark:border-primary-800">
+        <div class="w-1.5 h-1.5 rounded-full bg-primary-500 mr-1 animate-pulse"></div>
+        Syncing...
+      </div>
+      
+      <!-- Error State -->
+      <div *ngIf="status === 'error'" class="badge bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800" [title]="errorMessage">
+        <div class="w-1.5 h-1.5 rounded-full bg-red-500 mr-1"></div>
+        Error
+      </div>
+    </div>
